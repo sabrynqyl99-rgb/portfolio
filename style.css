@@ -1,0 +1,237 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background: #f8f6fc;
+    color: #29213c;
+    line-height: 1.9;
+}
+
+/* القائمة */
+header {
+    background: #211b35;
+    padding: 15px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px #0002;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #d2b5ff;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+}
+
+nav ul a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 17px;
+}
+
+nav ul a:hover {
+    color: #d2b5ff;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* الرئيسية */
+#home {
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    padding: 70px 12%;
+    background: linear-gradient(135deg, #211b35, #684b91);
+    color: white;
+}
+
+.home-content {
+    max-width: 650px;
+    animation: appear 1.2s ease;
+}
+
+.home-content h1 {
+    font-size: 58px;
+    color: #d7bdff;
+    font-weight: 900;
+}
+
+.home-content h3 {
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.home-content p {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    background: #d2b5ff;
+    color: #211b35;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #0003;
+}
+
+/* الأقسام */
+section:not(#home) {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 36px;
+    color: #684b91;
+    margin-bottom: 30px;
+    font-weight: 900;
+}
+
+/* المهارات */
+.skills-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.skills-list span {
+    background: white;
+    padding: 15px 30px;
+    border-radius: 15px;
+    color: #684b91;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px #0001;
+    transition: 0.3s;
+    cursor: default;
+}
+
+.skills-list span:hover {
+    background: #684b91;
+    color: white;
+    transform: translateY(-8px) scale(1.05);
+}
+
+/* المشاريع */
+#projects {
+    background: #eee9f6;
+}
+
+.project-card {
+    background: white;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 650px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #0001;
+    transition: 0.4s;
+    border-right: 5px solid #9875c4;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px #684b9130;
+}
+
+.project-card h3 {
+    color: #684b91;
+    font-size: 23px;
+}
+
+/* التواصل */
+#contact {
+    background: #f8f6fc;
+}
+
+/* الفوتر */
+footer {
+    background: #211b35;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* حركة الظهور */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    nav ul {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 0;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    #home {
+        padding: 60px 8%;
+    }
+
+    .home-content h1 {
+        font-size: 40px;
+    }
+
+    section:not(#home) {
+        padding: 55px 7%;
+    }
+}

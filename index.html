@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <title>صابرين عقيل | معرض أعمالي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<script>
+    // فتح وإغلاق القائمة
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", function() {
+        navLinks.classList.toggle("show");
+    });
+
+    // إغلاق القائمة بعد اختيار قسم
+    document.querySelectorAll("#navLinks a").forEach(link => {
+        link.addEventListener("click", function() {
+            navLinks.classList.remove("show");
+        });
+    });
+
+    // إظهار الأقسام عند الوصول إليها
+    const sections = document.querySelectorAll(
+        "section:not(#home)"
+    );
+
+    sections.forEach(section => {
+        section.style.opacity = "0";
+        section.style.transform = "translateY(30px)";
+        section.style.transition = "all 0.8s ease";
+    });
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+            }
+        });
+    }, { threshold: 0.15 });
+
+    sections.forEach(section => observer.observe(section));
+</script>
+</body>
+</html>
+
+<body>
+
+    <!-- القائمة الرئيسية -->
+    <header>
+        <nav>
+            <h2 class="logo">صابرين.</h2>
+            <button class="menu-btn" id="menuBtn">☰</button>
+
+            <ul>
+                <ul id="navLinks"></ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#about">من أنا</a></li>
+                <li><a href="#skills">مهاراتي</a></li>
+                <li><a href="#projects">مشاريعي</a></li>
+                <li><a href="#contact">تواصل معي</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- الصفحة الرئيسية -->
+    <section id="home">
+        <div class="home-content">
+            <p>مرحباً، أنا</p>
+            <h1>صابرين عقيل</h1>
+            <h3>طالبة تقنية معلومات</h3>
+
+            <p>
+                شغوفة بعالم البرمجة وتطوير المواقع والتطبيقات،
+                وأسعى دائماً لتعلم تقنيات جديدة وتحويل الأفكار
+                إلى مشاريع رقمية مميزة.
+            </p>
+
+            <a href="#about" class="btn">اكتشف المزيد</a>
+        </div>
+    </section>
+
+    <!-- من أنا -->
+    <section id="about">
+        <h2>من أنا؟</h2>
+
+        <p>
+            أنا صابرين عقيل، طالبة في تخصص تقنية المعلومات،
+            المستوى الثالث، أمتلك شغفاً بالتكنولوجيا والبرمجة
+            وتطوير الأنظمة، وأسعى إلى تطوير مهاراتي العلمية
+            والعملية وبناء مستقبل متميز في مجال التقنية.
+        </p>
+    </section>
+
+    <!-- المهارات -->
+    <section id="skills">
+        <h2>مهاراتي التقنية</h2>
+
+        <div class="skills-list">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>C#</span>
+            <span>PHP</span>
+            <span>Laravel</span>
+            <span>Flutter</span>
+            <span>MySQL</span>
+        </div>
+    </section>
+
+    <!-- المشاريع -->
+    <section id="projects">
+        <h2>مشاريعي</h2>
+
+        <div class="project-card">
+            <h3>نظام إدارة المستشفى</h3>
+            <p>نظام لإدارة المرضى والمواعيد والفحوصات والفواتير.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>متجر المجوهرات الإلكتروني</h3>
+            <p>تطبيق متجر إلكتروني باستخدام Laravel وFlutter.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>نظام المحادثة الآمنة</h3>
+            <p>مشروع لتبادل الرسائل باستخدام تقنيات التشفير.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>  مكتبه اللكترونيه </h3>
+            <p>مشروع لتصفح الكتب والروايات  </p>
+        </div>
+    </section>
+
+    <!-- التواصل -->
+    <section id="contact">
+        <h2>تواصل معي</h2>
+        <p>يسعدني التواصل وتبادل الأفكار والخبرات.</p>
+       <p>
+    البريد الإلكتروني:
+    <a href="sabrynqyl99@gmail.com">
+    sabrynqyl99@gmail.com
+    </a>
+</p>
+    </section>
+
+    <!-- نهاية الصفحة -->
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 | صابرين عقيل</p>
+    </footer>
+
+</body>
+</html>
